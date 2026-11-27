@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #faf7ef;
+  --color-foreground: #2b2b20;
+  --color-muted: #f1ebdf;
+  --color-muted-foreground: #625a4d;
+  --color-border: #dfd5c5;
+  --color-primary: #37432f;
+  --color-primary-foreground: #fffdf7;
+  --font-sans: "DM Sans Variable", system-ui, sans-serif;
+  --font-serif: "Fraunces Variable", Georgia, serif;
+}
+
+@layer base {
+  body { @apply bg-background font-sans text-foreground antialiased; }
+  a:focus-visible, button:focus-visible { @apply outline-2 outline-offset-4 outline-primary; }
+  ::selection { @apply bg-primary text-primary-foreground; }
+}
+
+@layer components {
+  .shell { @apply mx-auto w-[min(92%,76rem)]; }
+  .hero { @apply bg-muted; }
+  .hero-grid { @apply grid items-stretch md:grid-cols-[0.83fr_1.17fr]; }
+  .hero-copy { @apply flex flex-col justify-center gap-5 py-12 md:py-20 md:pr-8; }
+  .hero-image { @apply min-h-[16rem] rounded-t-xl md:min-h-[34rem] md:rounded-none; }
+  .display { @apply font-serif text-[clamp(3.1rem,6.6vw,6.4rem)] leading-[0.96] font-medium tracking-[-0.055em] text-primary; }
+  .eyebrow { @apply text-sm font-semibold tracking-[0.13em] text-primary uppercase; }
+  .section-space { @apply py-12 sm:py-16; }
+  .section-title { @apply font-serif text-[clamp(2.2rem,4vw,4rem)] leading-[1.08] font-medium tracking-[-0.045em] text-primary; }
+  .media-card { @apply block rounded-lg border border-border bg-background hover:border-primary/55; }
+  .card-title { @apply px-4 py-4 font-serif text-[clamp(1.2rem,2.3vw,1.75rem)] leading-tight font-medium text-primary; }
+}
